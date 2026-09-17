@@ -78,19 +78,21 @@ not just their indices. The array state is the state after that comparison.
 
 | Pass | `j` | Values compared | Swap or keep? | Array afterward |
 |---|---|---|---|---|
-| 2 | 0 | TODO | TODO | TODO |
-| 2 | 1 | TODO | TODO | TODO |
-| 2 | 2 | TODO | TODO | TODO |
-| 2 | 3 | TODO | TODO | TODO |
-| 3 | 0 | TODO | TODO | TODO |
-| 3 | 1 | TODO | TODO | TODO |
-| 3 | 2 | TODO | TODO | TODO |
-| 4 | 0 | TODO | TODO | TODO |
-| 4 | 1 | TODO | TODO | TODO |
+| 2 | 0 | `2 > 5` | Keep | [2, 5, 1, 5, 6, 9] |
+| 2 | 1 | `5 > 1` | Swap | [2, 1, 5, 5, 6, 9] |
+| 2 | 2 | `5 > 5` | Keep | [2, 1, 5, 5, 6, 9] |
+| 2 | 3 | `5 > 6` | Keep | [2, 1, 5, 5, 6, 9] |
+| 3 | 0 | `2 > 1` | Swap | [1, 2, 5, 5, 6, 9] |
+| 3 | 1 | `2 > 5` | Keep | [1, 2, 5, 5, 6, 9] |
+| 3 | 2 | `5 > 5` | Keep | [1, 2, 5, 5, 6, 9] |
+| 4 | 0 | `1 > 2` | Keep | [1, 2, 5, 5, 6, 9] |
+| 4 | 1 | `2 > 5` | Keep | [1, 2, 5, 5, 6, 9] |
 
 Record the sorted suffix guaranteed after each pass, the total comparisons,
 and the total swaps. Why does the algorithm stop after Pass 4 even though the
 outer loop permits more passes?
+
+- The array is fully sorted at this point. Since no swaps occurred the loop ends.
 
 ### 1.2 Insertion Sort: trace only
 
@@ -117,11 +119,12 @@ stops at the index check, so no further element comparison occurs.
 | `i` | Key | Element comparisons in order | Elements shifted | Insertion index | Array after insertion |
 |---|---|---|---|---|---|
 | 1 | 3 | `7 > 3` (true) | 7 | 0 | `[3, 7, 5, 8, 2]` |
-| 2 | 5 | TODO | TODO | TODO | TODO |
-| 3 | 8 | TODO | TODO | TODO | TODO |
-| 4 | 2 | TODO | TODO | TODO | TODO |
+| 2 | 5 | `7 > 5` | 7 | 1 | `[3, 5, 7, 8, 2]` |
+| 3 | 8 | `7 > 5` & `3 > 5` | 0 | 3 | `[3, 5, 7, 8, 2]` |
+| 4 | 2 | `8 > 2` & `7 > 2` & `5 > 2` & `3 > 2` | 8, 7, 5, 3 | 0 | `[2, 3, 5, 7, 8]` |
 
 Record the total comparisons and total shifts.
+- 8 comparisons, 6 shifts
 
 ### 1.3 Short answers
 
