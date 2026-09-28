@@ -59,12 +59,13 @@ def transplant(tree, u, v):
 
 def bst_insert(tree, key):
   """Insert key into tree with parent pointers; return the new Node.
+  
 
   Preconditions: key is comparable and distinct from existing keys in tree.
   Postconditions: tree satisfies BST search invariant; new node has correct parent.
   """
   # TODO 2.3A: Traverse downward to find parent slot, attach Node(key, parent=...), and update tree.root if empty.
-  raise NotImplementedError("Complete bst_insert")
+  ##raise NotImplementedError("Complete bst_insert")
 
 
 def bst_delete(tree, key):
